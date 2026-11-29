@@ -11,7 +11,7 @@ var
     turno: vetor [1..3] de caractere
     dia: vetor[1..5] de caractere
     lista: vetor[1..15] de inteiro
-    lin, col, x, menu, soma, maior_matriz, menor_matriz, maiorlinha, maiorcoluna, menorlinha, menorcoluna: inteiro
+    lin, col, x, y, menu, soma, maior_matriz, menor_matriz, maiorlinha, maiorcoluna, menorlinha, menorcoluna: inteiro
  
 inicio
 //--------------------- NOMES DO TEMA ---------------------
@@ -67,28 +67,32 @@ enquanto menu <> 0 faca
  
     // Opção 2 - Alterar um valor
     se menu = 2 entao
-        escreval(" ")
+        escreval()
         escreval("FUNÇÃO - ALTERAR VALOR:")
         escreval()
         escreva("Digite o turno, sendo, 1 = Manhã, 2 = Tarde, 3 = Noite (1-3): ")
         leia(lin)
         enquanto lin < 1 ou lin > 3 faca // validação da linha
             limpatela
+            escreval()
             escreval("Turno inválido! Digite novamente.")
             escreva("Digite o turno, sendo, 1 = Manhã, 2 = Tarde, 3 = Noite (1-3): ")
             leia(lin)
         fimenquanto
- 
+
+        escreval()
         escreva("Digite o dia, sendo, 1 = Seg, 2 = Ter, 3 = Qua, 4 = Qui, 5 = Sex (1-5): ")
         leia(col)
        
         enquanto col < 1 ou col > 5 faca // validação da coluna
             limpatela
+            escreval()
             escreval("Dia inválido! Digite novamente.")
             escreva("Digite o dia, sendo, 1 = Seg, 2 = Ter, 3 = Qua, 4 = Qui, 5 = Sex (1-5): ")
             leia(col)
         fimenquanto
- 
+
+        escreval()
         escreval("Turno ", turno[lin], " e Dia ", dia[col], " selecionados.")
         escreval()
         escreva("Digite o novo valor para alterar: ")
@@ -96,12 +100,16 @@ enquanto menu <> 0 faca
  
         enquanto x < 0 ou x > 200 faca // validação do valor
             limpatela
+            escreval()
             escreval("Valor inválida! Digite novamente.")
             escreva("Digite o novo valor: ")
             leia(x)
         fimenquanto
- 
+
+        escreval()
+        escreval("Valor alterado: [", tab[lin,col], "] para [", x, "]")
         tab[lin,col] <- x
+
     fimse
  
  
@@ -177,7 +185,7 @@ enquanto menu <> 0 faca
  
     // Opção 5 - Regra A: mostrar celular maior que 108 e mostrar dia e turno
     se menu = 5 entao
-       contador <- 0 // Zera contagem para calculo
+       contador <- 0 // zera contador
        // Percorre a matriz para encontrar os valores maiores que 108 e guarda em uma lista
        para lin de 1 ate 3 faca
             para col de 1 ate 5 faca
@@ -187,10 +195,47 @@ enquanto menu <> 0 faca
                 fimse
             fimpara
         fimpara
-
         escreval()
         escreval("LISTA DE DIAS E TURNOS COM VOLUME DE CARROS MAIOR QUE 108:")
+        para lin de 0 ate contador-1 faca
+            escreval(lista[lin])
+        fimpara
+        escreval("TOTAL: ", contador)
+    fimse
+
+    // Opção 6 - Regra B: Encontre, em cada turno, os dias em que entraram menos carros do que no dia anterior.
+    se menu = 6 entao
+       contador <- 0 // zera contador
+       x <- 0 // zera x
+       y <- 0 // zera y
+       // Percorre a matriz para fazer a condição e guarda em uma lista
+       para lin de 1 ate 3 faca
+            para col de 1 ate 5 faca
+                // Garante a volta para o início da semana
+                se col < 5 entao
+                    x <- col + 1
+                    y <- lin
+                senao
+                    x <- 1
+                    y <- lin + 1
+                fimse
+
+                // compara o dia atual com o próximo dia de forma circular por toda matriz
+                se y <= 3 entao
+                    se tab[lin,col] > tab[y, x] entao
+                        lista[contador] <- turno[lin]+": queda de "+dia[col]+" ("+ tab[lin,col]+") "+"para "+dia[x]+" ("+ tab[y,x]+")"
+                        contador <- contador + 1
+                    fimse
+                senao // garante que indice passe do estabelecido no vetor tab[]
+                    se tab[lin,col] > tab[1, x] entao
+                        lista[contador] <- turno[lin]+": queda de "+dia[col]+" ("+ tab[lin,col]+") "+"para "+dia[x]+" ("+ tab[1,x]+")"
+                        contador <- contador + 1
+                    fimse
+                fimse
+            fimpara
+        fimpara
         escreval()
+        escreval("LISTA DE DIAS COM QUEDA DE VOLUME DE CARROS EM RELAÇÃO AO DIA ANTERIOR:")
         para lin de 0 ate contador-1 faca
             escreval(lista[lin])
         fimpara
@@ -198,15 +243,14 @@ enquanto menu <> 0 faca
 
     fimse
 
-    // Encerrar menu e opção inválida
-    se menu = 0 entao
-        escreval("Programa encerrado.")
-    senao
-        se menu < 0 ou menu > 6 entao
-            escreval("Opção inválida")
-        fimse
+    // Verifica opção inválida
+    se menu < 0 ou menu > 6 entao
+        escreval("Opção inválida")
+        menu <- -1 // força a repetição do menu
     fimse
  
 fimenquanto
+
+escreval("Programa encerrado.")
  
 fimalgoritmo
