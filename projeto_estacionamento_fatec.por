@@ -4,7 +4,7 @@ algoritmo "Projeto Final - Grupo 2"
 //    Isabela Martins Novaes
 //    Raphael Prado Artese
 //    Vinicius Inacio Prado
-// Vídeo: xxx
+// Vídeo: https://youtu.be/D_-TXVRui_0
  
 var
     tab: vetor [1..3, 1..5] de inteiro
@@ -36,7 +36,6 @@ fimpara
  
 // Menu
 menu <- -1
-limpatela
 enquanto menu <> 0 faca
     escreval ()
     escreval ("MENU")

@@ -4,7 +4,7 @@
 #    Isabela Martins Novaes
 #    Raphael Prado Arteif
 #    Vinicius Inacio Prado
-# Vídeo: xxx
+# Vídeo: https://youtu.be/D_-TXVRui_0
  
 # var
 import random
